@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الكمبيوتر - الشكاوى</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="firebase-config.js" defer></script>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">متجر الكمبيوتر</a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="products.html">المنتجات</a></li>
+                <li><a href="contact.html" class="active">الشكاوى</a></li>
+                <li><a href="appointment.html">حجز موعد</a></li>
+                <li><a href="admin.html" class="admin-link">لوحة التحكم</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم الاتصال -->
+    <section class="contact-section">
+        <div class="container">
+            <h1 class="section-title">الشكاوى والاقتراحات</h1>
+            <p class="section-subtitle">نرحب بملاحظاتكم ونسعى دائماً لتحسين خدماتنا</p>
+            
+            <div class="contact-form">
+                <form id="complaintForm">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="complaint">الشكوى أو الاقتراح</label>
+                        <textarea id="complaint" class="form-control" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">إرسال الشكوى</button>
+                </form>
+            </div>
+            
+            <div class="contact-info">
+                <h2>طرق الاتصال الأخرى</h2>
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <i class="fas fa-phone"></i>
+                        <h3>الهاتف</h3>
+                        <p>0123456789</p>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-envelope"></i>
+                        <h3>البريد الإلكتروني</h3>
+                        <p>support@computer-store.com</p>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-clock"></i>
+                        <h3>ساعات العمل</h3>
+                        <p>من السبت إلى الخميس: 9 صباحاً - 5 مساءً</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>متجر الكمبيوتر</h3>
+                    <p>نقدم لكم أفضل المنتجات التقنية بأسعار منافسة</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="contact.html">الشكاوى</a></li>
+                        <li><a href="appointment.html">حجز موعد</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p><i class="fas fa-phone"></i> 0123456789</p>
+                    <p><i class="fas fa-envelope"></i> info@computer-store.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2023 متجر الكمبيوتر. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

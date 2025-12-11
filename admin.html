@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الكمبيوتر - لوحة التحكم</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    <script src="firebase-config.js" defer></script>
+    <script>
+        
+// كود فحص سريع
+window.addEventListener('load', function() {
+    console.log('=== Firebase Check ===');
+    console.log('1. Firebase loaded:', typeof firebase !== 'undefined');
+    console.log('2. Firestore loaded:', typeof firebase.firestore !== 'undefined');
+    console.log('3. Storage loaded:', typeof firebase.storage !== 'undefined');
+    
+    // اختبار الاتصال
+    if (firebase.apps.length > 0) {
+        const testRef = firebase.firestore().collection('test_connection');
+        testRef.add({
+            test: true,
+            time: new Date()
+        }).then(() => {
+            console.log('4. Connection test: SUCCESS');
+        }).catch(error => {
+            console.error('4. Connection test: FAILED', error);
+        });
+    }
+});
+</script>
+ <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="firebase-config.js" defer></script>
+    <script src="admin-auth.js" defer></script> <!-- ملف المصادقة الجديد -->
+</head>
+
+<body>
+     <div id="authCheck" style="display: none;">
+        <div class="auth-loading">
+            <div class="spinner"></div>
+            <p>جاري التحقق من صلاحيتك...</p>
+        </div>
+    </div>
+
+    <div class="admin-container">
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-cogs"></i> لوحة التحكم</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> الإحصائيات</a></li>
+                    <li><a href="#" data-section="products"><i class="fas fa-box"></i> إدارة المنتجات</a></li>
+                    <li><a href="#" data-section="add-product"><i class="fas fa-plus-circle"></i> إضافة منتج</a></li>
+                    <li><a href="#" data-section="complaints"><i class="fas fa-comments"></i> الشكاوى <span id="complaintsBadge" class="badge">0</span></a></li>
+                    <li><a href="#" data-section="appointments"><i class="fas fa-calendar-alt"></i> المواعيد <span id="appointmentsBadge" class="badge">0</span></a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn-site"><i class="fas fa-globe"></i> زيارة الموقع</a>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- شريط العنوان -->
+            <header class="content-header">
+                <h1 id="sectionTitle">الإحصائيات</h1>
+                <div class="user-info">
+                    <span>مسؤول النظام</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </header>
+
+            <!-- قسم الإحصائيات -->
+            <section id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>إجمالي المنتجات</h3>
+                            <p id="totalProducts">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>الشكاوى الجديدة</h3>
+                            <p id="newComplaints">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>المواعيد القادمة</h3>
+                            <p id="upcomingAppointments">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>المنتجات الأكثر مبيعاً</h3>
+                            <p id="topCategory">-</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <h2>النشاطات الأخيرة</h2>
+                    <div class="activity-list" id="recentActivity">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم إدارة المنتجات -->
+            <section id="products" class="content-section">
+                <div class="section-header">
+                    <h2>إدارة المنتجات</h2>
+                    <div class="search-box">
+                        <input type="text" id="productSearch" placeholder="بحث عن منتج...">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                
+                <div class="products-table-container">
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th>الصورة</th>
+                                <th>اسم المنتج</th>
+                                <th>الفئة</th>
+                                <th>السعر</th>
+                                <th>المخزون</th>
+                                <th>مميز</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- سيتم ملؤها بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- قسم إضافة منتج -->
+            <section id="add-product" class="content-section">
+                <div class="section-header">
+                    <h2>إضافة منتج جديد</h2>
+                </div>
+                
+                <div class="add-product-form">
+                    <form id="newProductForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productName">اسم المنتج *</label>
+                                <input type="text" id="productName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productCategory">الفئة *</label>
+                                <select id="productCategory" required>
+                                    <option value="">اختر الفئة</option>
+                                    <option value="computers">أجهزة الكمبيوتر</option>
+                                    <option value="accessories">الإكسسوارات</option>
+                                    <option value="cameras">كاميرات المراقبة</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productPrice">السعر ($) *</label>
+                                <input type="number" id="productPrice" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productStock">الكمية في المخزون *</label>
+                                <input type="number" id="productStock" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productDescription">الوصف</label>
+                            <textarea id="productDescription" rows="4"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productImage">صورة المنتج</label>
+                            <input type="file" id="productImage" accept="image/*">
+                            <div class="image-preview" id="imagePreview">
+                                <p>لم يتم اختيار صورة</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="productFeatured">
+                            <label for="productFeatured">عرض المنتج في القسم المميز</label>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">إضافة المنتج</button>
+                            <button type="reset" class="btn-secondary">مسح النموذج</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- قسم الشكاوى -->
+            <section id="complaints" class="content-section">
+                <div class="section-header">
+                    <h2>إدارة الشكاوى</h2>
+                    <div class="filter-options">
+                        <select id="complaintFilter">
+                            <option value="all">جميع الشكاوى</option>
+                            <option value="new">الجديدة فقط</option>
+                            <option value="replied">تم الرد</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="complaints-container" id="complaintsList">
+                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                </div>
+            </section>
+
+            <!-- قسم المواعيد -->
+            <section id="appointments" class="content-section">
+                <div class="section-header">
+                    <h2>إدارة المواعيد</h2>
+                    <div class="filter-options">
+                        <select id="appointmentFilter">
+                            <option value="all">جميع المواعيد</option>
+                            <option value="pending">قيد الانتظار</option>
+                            <option value="confirmed">مؤكدة</option>
+                            <option value="cancelled">ملغاة</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="appointments-container" id="appointmentsList">
+                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- نافذة تعديل المنتج -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تعديل المنتج</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editProductForm">
+                    <input type="hidden" id="editProductId">
+                    <div class="form-group">
+                        <label for="editProductName">اسم المنتج</label>
+                        <input type="text" id="editProductName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProductPrice">السعر</label>
+                        <input type="number" id="editProductPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProductStock">المخزون</label>
+                        <input type="number" id="editProductStock" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">حفظ التغييرات</button>
+                        <button type="button" class="btn-secondary close">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-script.js" defer></script>
+</body>
+</html>

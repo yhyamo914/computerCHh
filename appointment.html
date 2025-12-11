@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الكمبيوتر - حجز موعد</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="firebase-config.js" defer></script>
+</head>
+<body>
+    
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">متجر الكمبيوتر</a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="products.html">المنتجات</a></li>
+                <li><a href="contact.html">الشكاوى</a></li>
+                <li><a href="appointment.html" class="active">حجز موعد</a></li>
+                <li><a href="admin.html" class="admin-link">لوحة التحكم</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم حجز الموعد -->
+    <section class="appointment-section">
+        <div class="container">
+            <h1 class="section-title">حجز موعد استشارة</h1>
+            <p class="section-subtitle">احجز موعداً مع خبرائنا للحصول على استشارة تقنية متخصصة</p>
+            
+            <div class="appointment-form">
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="appointmentName">الاسم الكامل</label>
+                        <input type="text" id="appointmentName" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointmentEmail">البريد الإلكتروني</label>
+                        <input type="email" id="appointmentEmail" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">التاريخ المفضل</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="time">الوقت المفضل</label>
+                        <input type="time" id="time" class="form-control" min="09:00" max="17:00" required>
+                        <small>ساعات العمل من 9 صباحاً إلى 5 مساءً</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="purpose">الغرض من الاستشارة</label>
+                        <select id="purpose" class="form-control" required>
+                            <option value="">اختر الغرض</option>
+                            <option value="computer_consultation">استشارة لشراء كمبيوتر</option>
+                            <option value="technical_support">دعم فني</option>
+                            <option value="security_system">تثبيت نظام أمني</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn">حجز الموعد</button>
+                </form>
+            </div>
+            
+            <div class="appointment-info">
+                <h2>معلومات هامة</h2>
+                <ul class="info-list">
+                    <li><i class="fas fa-check-circle"></i> سيتم تأكيد الموعد عبر الهاتف أو البريد الإلكتروني</li>
+                    <li><i class="fas fa-check-circle"></i> يرجى الحضور قبل الموعد بـ 10 دقائق</li>
+                    <li><i class="fas fa-check-circle"></i> يمكنك إلغاء الموعد قبل 24 ساعة على الأقل</li>
+                    <li><i class="fas fa-check-circle"></i> الاستشارة الأولى مجانية لمدة 30 دقيقة</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>متجر الكمبيوتر</h3>
+                    <p>نقدم لكم أفضل المنتجات التقنية بأسعار منافسة</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="contact.html">الشكاوى</a></li>
+                        <li><a href="appointment.html">حجز موعد</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p><i class="fas fa-phone"></i> 0123456789</p>
+                    <p><i class="fas fa-envelope"></i> info@computer-store.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2023 متجر الكمبيوتر. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
